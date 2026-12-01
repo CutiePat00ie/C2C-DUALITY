@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background: #f0e6d2;
+    color: #1c110c;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse at 15% 20%, rgba(168,123,52,0.05) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 85%, rgba(74,26,26,0.04) 0%, transparent 45%);
+  }
+  ::selection { background: #c22a22; color: #f0e6d2; }
+}
+
+@layer components {
+  .annotation {
+    @apply font-mono uppercase text-[10px] tracking-annotation text-ink-3;
+  }
+  .paper-card {
+    @apply relative bg-paper-2 border border-ink/10;
+    box-shadow:
+      0 1px 0 rgba(28, 17, 12, 0.03),
+      0 20px 40px -28px rgba(28, 17, 12, 0.35);
+  }
+  .paper-stack {
+    position: relative;
+    background: #e8dcc2;
+    border: 1px solid rgba(28, 17, 12, 0.10);
+    box-shadow:
+      0 1px 0 rgba(28, 17, 12, 0.04),
+      6px 6px 0 -2px #e0d2b6,
+      6px 6px 0 -1px rgba(28, 17, 12, 0.08),
+      -4px -4px 0 -2px #ece0c8,
+      -4px -4px 0 -1px rgba(28, 17, 12, 0.06);
+  }
+  .hairline { @apply border border-ink/10; }
+  .hairline-t { @apply border-t border-ink/10; }
+  .hairline-b { @apply border-b border-ink/10; }
+
+  .ink-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 11px;
+    color: #1c110c;
+    transition: color 0.4s ease;
+  }
+  .ink-link:hover { color: #4a1a1a; }
+  .ink-link .strike {
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 1px;
+    background: #1c110c;
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .ink-link:hover .strike { transform: scaleX(0); }
+  .ink-link .strike-crimson {
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 1px;
+    background: #c22a22;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 0.6s ease 0.15s;
+  }
+  .ink-link:hover .strike-crimson { transform: scaleX(1); }
+}
+
+@layer utilities {
+  .grain-overlay { position: relative; }
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+  }
+  .text-ember-glow {
+    text-shadow: 0 0 22px rgba(224, 58, 48, 0.45);
+  }
+}
+
+@keyframes ember-flicker {
+  0%, 100% { opacity: 1; text-shadow: 0 0 0 transparent; }
+  25%      { opacity: 0.6; text-shadow: 0 0 8px rgba(224, 58, 48, 0.6); }
+  50%      { opacity: 1; }
+  75%      { opacity: 0.7; text-shadow: 0 0 4px rgba(224, 58, 48, 0.4); }
+}
+.ember-flicker { animation: ember-flicker 0.9s ease-in-out 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
